@@ -35,14 +35,21 @@ class DirectoryEditionTests(unittest.TestCase):
         for key in ('mcpServers', 'userConfig', 'hooks', 'lspServers', 'commands', 'agents'):
             self.assertNotIn(key, manifest)
         self.assertEqual(manifest['name'], full['name'])
-        self.assertEqual(manifest['version'], full['version'])
+        self.assertEqual(manifest['version'], full['version']+BUILD.DIRECTORY_VERSION_SUFFIX)
         self.assertTrue((EDITION/manifest['icon']).is_file())
 
-    def test_all_skills_and_governing_sources_are_byte_identical(self):
+    def test_skill_bodies_and_governing_sources_are_byte_identical(self):
         skills = sorted(p.parent.name for p in (EDITION/'skills').glob('*/SKILL.md'))
         self.assertEqual(len(skills), 54)
         for slug in skills:
-            self.assertEqual((EDITION/'skills'/slug/'SKILL.md').read_bytes(), (FULL/'skills'/slug/'SKILL.md').read_bytes())
+            actual = (EDITION/'skills'/slug/'SKILL.md').read_bytes()
+            original = (FULL/'skills'/slug/'SKILL.md').read_bytes()
+            if slug in BUILD.DIRECTORY_DESCRIPTIONS:
+                self.assertEqual(actual.split(b'\n---\n', 1)[1], original.split(b'\n---\n', 1)[1])
+                self.assertIn(BUILD.DIRECTORY_DESCRIPTIONS[slug].encode(), actual)
+                self.assertNotEqual(actual, original)
+            else:
+                self.assertEqual(actual, original)
         for row in json.loads((EDITION/'SOURCE_MANIFEST.json').read_text()):
             raw = (EDITION/'skills/biblical-faith-life/references'/row['file']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), row['sha256'])
@@ -60,6 +67,9 @@ class DirectoryEditionTests(unittest.TestCase):
         readme = (EDITION/'README.md').read_text()
         self.assertGreater(len(readme.split()), 40)
         self.assertIn('runs no code', readme)
+        self.assertIn('prepared for the Claude plugin directory', readme)
+        self.assertNotIn('works the same', readme)
+        self.assertIn('skills-only Claude directory edition', (ROOT/'docs/privacy.html').read_text())
         host = (EDITION/'CLAUDE_HOST.md').read_text()
         self.assertIn('No `biblical-faith-life` MCP tools exist in this edition', host)
         for name in ('README.md', 'CLAUDE_HOST.md', 'MCP_RUNTIME.md'):

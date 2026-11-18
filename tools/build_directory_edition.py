@@ -10,6 +10,7 @@ to verify that the committed edition matches what this tool would produce.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -28,11 +29,34 @@ DESCRIPTION = ('Bible study, sermons and teaching grounded in the preserved Chur
                'AI output needs review and does not guarantee theological, historical or factual accuracy.')
 
 
+# Directory-only capability descriptions; full-edition skills and governing
+# references remain untouched. A new derived version distinguishes this
+# candidate from the already validated 2.1.0-claude.7 directory draft.
+DIRECTORY_VERSION_SUFFIX = '-directory.1'
+DIRECTORY_DESCRIPTIONS = {
+    'personal-biblical-knowledge-base': 'Prepare a personal biblical study library as text: organize user-supplied materials and citation plans. No storage or cross-session retrieval. Use within the Церква Христова plugin.',
+    'bible-content-librarian': 'Organize user-supplied biblical study materials and source excerpts as text. No file indexing, version storage, or cross-session retrieval. Use within Церква Христова or when its convictions are requested.',
+}
+
+
+def directory_skill_bytes(skill):
+    raw = skill.read_bytes()
+    description = DIRECTORY_DESCRIPTIONS.get(skill.parent.name)
+    if description is None:
+        return raw
+    text = raw.decode('utf-8')
+    front, body = text.split('\n---\n', 1)
+    front, count = re.subn(r'^description:.*$', 'description: '+json.dumps(description, ensure_ascii=False), front, flags=re.MULTILINE)
+    if count != 1:
+        raise ValueError('Expected one description in '+str(skill))
+    return (front+'\n---\n'+body).encode('utf-8')
+
+
 def expected():
     """Return {relative path: bytes} for the whole edition."""
     files = {}
     for skill in sorted((FULL/'skills').glob('*/SKILL.md')):
-        files[skill.relative_to(FULL).as_posix()] = skill.read_bytes()
+        files[skill.relative_to(FULL).as_posix()] = directory_skill_bytes(skill)
     for ref in sorted((FULL/'skills/biblical-faith-life/references').rglob('*')):
         if ref.is_file():
             if ref.suffix not in ALLOWED:
@@ -46,6 +70,7 @@ def expected():
     for key in ('mcpServers', 'userConfig'):
         manifest.pop(key)
     manifest['description'] = DESCRIPTION
+    manifest['version'] += DIRECTORY_VERSION_SUFFIX
     files['.claude-plugin/plugin.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2)+'\n').encode('utf-8')
     return files
 

@@ -8,12 +8,12 @@ Publisher: Oleksandr Rodichev. License: MIT for the publisher-provided software 
 
 ## What this edition is
 
-This is the skills-only edition published to the Claude plugin directory. It contains Markdown skills, the shared reference library and an icon, and nothing else:
+This is the skills-only edition prepared for the Claude plugin directory. It contains Markdown skills, the shared reference library and an icon, and nothing else:
 
 - It runs no code and starts no MCP server.
 - It has no plugin options and asks for no credential.
 - It stores nothing and sends nothing anywhere. Your prompts and Claude's answers are handled only by the Claude product you use.
-- It works the same in Claude Code, Cowork and the Claude apps.
+- Its text-only skills are intended for Claude Code, Cowork and the Claude apps; availability and behavior depend on the host.
 
 ## Start using it
 

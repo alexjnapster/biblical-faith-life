@@ -1,6 +1,6 @@
 ---
 name: personal-biblical-knowledge-base
-description: "Maintain a private local versioned source library and retrieve grounded evidence. Use within the Церква Христова plugin."
+description: "Prepare a personal biblical study library as text: organize user-supplied materials and citation plans. No storage or cross-session retrieval. Use within the Церква Христова plugin."
 ---
 
 # Personal Biblical Knowledge Base

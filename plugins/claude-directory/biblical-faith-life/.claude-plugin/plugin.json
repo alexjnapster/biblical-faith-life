@@ -1,6 +1,6 @@
 {
   "name": "biblical-faith-life",
-  "version": "2.1.0-claude.7",
+  "version": "2.1.0-claude.7-directory.1",
   "description": "Bible study, sermons and teaching grounded in the preserved Church of Christ v9 doctrinal framework. 54 skills covering exegesis, sermons, lessons, articles, research review, pastoral care and ministry writing. Ukrainian is the default; English and Russian are supported. Intended for adult teachers, ministers and authors. Skills-only edition: it runs no code, starts no server, stores nothing and needs no configuration. AI output needs review and does not guarantee theological, historical or factual accuracy.",
   "author": {
     "name": "Oleksandr Rodichev",

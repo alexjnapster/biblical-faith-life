@@ -1,6 +1,6 @@
 ---
 name: bible-content-librarian
-description: "Index, retrieve, version, and deduplicate personal biblical study materials. Use within Церква Христова or when its convictions are requested."
+description: "Organize user-supplied biblical study materials and source excerpts as text. No file indexing, version storage, or cross-session retrieval. Use within Церква Христова or when its convictions are requested."
 ---
 
 # Bible Content Librarian
