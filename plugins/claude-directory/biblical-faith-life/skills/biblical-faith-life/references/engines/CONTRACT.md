@@ -2,7 +2,7 @@
 
 This contract applies to the 30 capability workflows and five integrated studios. Existing simple-answer workflows remain usable without making a dossier for every question.
 
-For substantial audited artifacts, first inspect the tools actually available in the host. In Claude use the declared local MCP tools when connected; otherwise use `skills/biblical-faith-life/scripts/bfl_cli.py` relative to the plugin root with Python 3.9+ standard library. A text-only host can still produce useful text and source notes: disclose the specific checks it cannot run, retain pending review, and never invent tool execution or a reviewer. No extra network permission or hosted service is installed.
+For substantial work, use this contract as a text-only review checklist. Work from bundled sources and the current message. Mark outside validation and independent review pending.
 
 ## Work proportionate to the request
 
@@ -27,4 +27,4 @@ Read engines relevant to the task:
 - [pastoral-safety](pastoral-safety.md)
 - [independent-quality-assurance](independent-quality-assurance.md)
 
-Read [runtime usage](RUNTIME.md) for commands and local data controls.
+See [text-only verification limits](RUNTIME.md).

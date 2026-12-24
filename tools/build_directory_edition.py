@@ -14,6 +14,8 @@ import re
 from pathlib import Path
 import shutil
 import sys
+import subprocess
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 FULL = ROOT/'plugins/claude/biblical-faith-life'
@@ -22,17 +24,15 @@ TEMPLATES = ROOT/'tools/directory_edition'
 ALLOWED = {'.md', '.json', '.png'}
 COPIED_ROOT_FILES = ['LICENSE', 'SOURCE_MANIFEST.json', 'REFERENCE_RELOCATION.json', 'assets/icon.png']
 TEMPLATE_FILES = ['README.md', 'CLAUDE_HOST.md', 'MCP_RUNTIME.md']
-DESCRIPTION = ('Bible study, sermons and teaching grounded in the preserved Church of Christ v9 doctrinal framework. '
-               '54 skills covering exegesis, sermons, lessons, articles, research review, pastoral care and ministry writing. '
-               'Ukrainian is the default; English and Russian are supported. Intended for adult teachers, ministers and authors. '
-               'Skills-only edition: it runs no code, starts no server, stores nothing and needs no configuration. '
-               'AI output needs review and does not guarantee theological, historical or factual accuracy.')
+DESCRIPTION = ('Bible study, exegesis, sermons, lessons and ministry writing from a Church of Christ perspective. '
+               '54 text-only skills with a preserved v9 library and prompt guidance. Ukrainian by default; English and Russian supported. '
+               'Uses bundled references and text in the current request. Review AI output before use.')
 
 
 # Directory-only capability descriptions; full-edition skills and governing
 # references remain untouched. A new derived version distinguishes this
 # candidate from the already validated 2.1.0-claude.7 directory draft.
-DIRECTORY_VERSION_SUFFIX = '-directory.1'
+DIRECTORY_VERSION_SUFFIX = '-directory.6'
 DIRECTORY_DESCRIPTIONS = {
     'personal-biblical-knowledge-base': 'Prepare a personal biblical study library as text: organize user-supplied materials and citation plans. No storage or cross-session retrieval. Use within the Церква Христова plugin.',
     'bible-content-librarian': 'Organize user-supplied biblical study materials and source excerpts as text. No file indexing, version storage, or cross-session retrieval. Use within Церква Христова or when its convictions are requested.',
@@ -69,7 +69,19 @@ def expected():
     manifest = json.loads((FULL/'.claude-plugin/plugin.json').read_text(encoding='utf-8'))
     for key in ('mcpServers', 'userConfig'):
         manifest.pop(key)
+    # Apply the directory-only text boundary and prompt guidance in isolation.
+    with TemporaryDirectory() as temp:
+        directory = Path(temp)
+        for name, raw in files.items():
+            target = directory / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        subprocess.run(['git', 'apply', str(TEMPLATES / 'text-only.patch')], cwd=directory, check=True)
+        files = {name: (directory / name).read_bytes() for name in files}
     manifest['description'] = DESCRIPTION
+    manifest['displayName'] = 'Church of Christ'
+    manifest['author'] = {'name': 'RESCUE UKRAINE', 'email': 'oleksandr@rescueukraine.com'}
+    manifest['homepage'] = 'https://www.rescueukraine.com/'
     manifest['version'] += DIRECTORY_VERSION_SUFFIX
     files['.claude-plugin/plugin.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2)+'\n').encode('utf-8')
     return files

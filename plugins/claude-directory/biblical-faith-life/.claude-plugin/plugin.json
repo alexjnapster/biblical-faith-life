@@ -1,13 +1,13 @@
 {
   "name": "biblical-faith-life",
-  "version": "2.1.0-claude.7-directory.1",
-  "description": "Bible study, sermons and teaching grounded in the preserved Church of Christ v9 doctrinal framework. 54 skills covering exegesis, sermons, lessons, articles, research review, pastoral care and ministry writing. Ukrainian is the default; English and Russian are supported. Intended for adult teachers, ministers and authors. Skills-only edition: it runs no code, starts no server, stores nothing and needs no configuration. AI output needs review and does not guarantee theological, historical or factual accuracy.",
+  "version": "2.1.0-claude.7-directory.6",
+  "description": "Bible study, exegesis, sermons, lessons and ministry writing from a Church of Christ perspective. 54 text-only skills with a preserved v9 library and prompt guidance. Ukrainian by default; English and Russian supported. Uses bundled references and text in the current request. Review AI output before use.",
   "author": {
-    "name": "Oleksandr Rodichev",
-    "email": "alexandr.rodichev@gmail.com"
+    "name": "RESCUE UKRAINE",
+    "email": "oleksandr@rescueukraine.com"
   },
-  "displayName": "Церква Христова",
-  "homepage": "https://alexjnapster.github.io/biblical-faith-life/",
+  "displayName": "Church of Christ",
+  "homepage": "https://www.rescueukraine.com/",
   "repository": "https://github.com/alexjnapster/biblical-faith-life",
   "license": "MIT",
   "icon": "./assets/icon.png",

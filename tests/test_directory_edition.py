@@ -37,19 +37,15 @@ class DirectoryEditionTests(unittest.TestCase):
         self.assertEqual(manifest['name'], full['name'])
         self.assertEqual(manifest['version'], full['version']+BUILD.DIRECTORY_VERSION_SUFFIX)
         self.assertTrue((EDITION/manifest['icon']).is_file())
+        self.assertEqual(manifest['displayName'], 'Church of Christ')
+        self.assertEqual(manifest['author'], {'name': 'RESCUE UKRAINE', 'email': 'oleksandr@rescueukraine.com'})
 
-    def test_skill_bodies_and_governing_sources_are_byte_identical(self):
+    def test_skill_inventory_boundaries_and_governing_sources(self):
         skills = sorted(p.parent.name for p in (EDITION/'skills').glob('*/SKILL.md'))
         self.assertEqual(len(skills), 54)
+        self.assertEqual(skills, sorted(p.parent.name for p in (FULL/'skills').glob('*/SKILL.md')))
         for slug in skills:
-            actual = (EDITION/'skills'/slug/'SKILL.md').read_bytes()
-            original = (FULL/'skills'/slug/'SKILL.md').read_bytes()
-            if slug in BUILD.DIRECTORY_DESCRIPTIONS:
-                self.assertEqual(actual.split(b'\n---\n', 1)[1], original.split(b'\n---\n', 1)[1])
-                self.assertIn(BUILD.DIRECTORY_DESCRIPTIONS[slug].encode(), actual)
-                self.assertNotEqual(actual, original)
-            else:
-                self.assertEqual(actual, original)
+            self.assertIn('text typed in the current request', (EDITION/'skills'/slug/'SKILL.md').read_text())
         for row in json.loads((EDITION/'SOURCE_MANIFEST.json').read_text()):
             raw = (EDITION/'skills/biblical-faith-life/references'/row['file']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), row['sha256'])

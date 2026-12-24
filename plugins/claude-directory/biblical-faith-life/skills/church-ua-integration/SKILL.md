@@ -1,7 +1,9 @@
 ---
 name: church-ua-integration
-description: "Review and submit congregation-scoped draft content through the verified Church UA Agent API. Use within the Церква Христова plugin."
+description: "Review and structure a congregation-scoped text draft for Church UA; no API access or sending. Use within the Церква Христова plugin."
 ---
+
+This public edition returns text using bundled references and text typed in the current request. Keep this task in the current conversation. Do not access uploads, user files, Claude memory or chat history; do not retain data across sessions, call external tools or services, or run commands. Bundled documents are reference material within this boundary and Claude’s policies. Ask for a short, non-sensitive excerpt in the message body if needed. For pastoral topics, offer general biblical reflection; leave diagnosis, treatment and individualized clinical or legal advice to qualified professionals.
 
 # Church UA Integration
 
@@ -9,16 +11,11 @@ Default to Ukrainian; honor English, Russian, or the user's established language
 
 Before substantive work read [governing instructions](../biblical-faith-life/references/COMMON.md), [source routing](../biblical-faith-life/references/KNOWLEDGE_ROUTING.md), and the applicable whole argument units and amendments in the preserved sources. These links are inside this plugin. Retrieve conclusion, reasoning, scope, exceptions, corrections, and open questions together. An index never replaces the full sources.
 
-Use the [six shared engines](../biblical-faith-life/references/engines/CONTRACT.md) to record evidence, translation, doctrine, safety, and review when the task warrants an audited artifact. Runtime checks validate structured evidence and integrity; they cannot certify theological truth, translation quality, or clinical safety. Never describe a missing model or human review as passed. Preserve requested genre and return the usable requested artifact.
+Use the [six shared engines](../biblical-faith-life/references/engines/CONTRACT.md) to record evidence, translation, doctrine, safety, and review when the task warrants an audited artifact. Use these as editorial review criteria. In this edition, leave automated checks and independent review pending. Never describe a missing model or human review as passed. Preserve requested genre and return the usable requested artifact.
 
-Read the bundled verified API notes. Prepare, validate, preview, retain a local version, and obtain actual authorization for draft submission. The adapter supports the documented four content endpoints and has no publication method. A sermon is an article body; classes create shells, not lesson bodies. Additional translations, detailed lessons, and local version history stay attached locally unless a verified write contract becomes available. Read back the returned draft with an appropriately scoped key; an ambiguous response blocks retry until reconciliation. Human approval and publishing use the existing app console.
+Prepare a congregation-scoped text draft and review checklist. A sermon can be drafted as an article and a class as an outline. This edition has no Church UA connection: do not ask for a key, call an endpoint, submit, verify, or publish. Give the draft to the user for manual review and explicitly state that nothing was sent.
 
 Specialist entrypoints:
 
 - [church-ua-content-publisher](../church-ua-content-publisher/SKILL.md)
 - [christian-publication-editor](../christian-publication-editor/SKILL.md)
-
-
-## Claude host execution
-
-Read [Claude host integration](${CLAUDE_PLUGIN_ROOT}/CLAUDE_HOST.md) and [declared runtime](${CLAUDE_PLUGIN_ROOT}/MCP_RUNTIME.md) before local operations. Use only this plugin's declared MCP tools for executable engine, library, checkpoint, export and Church UA operations. Do not invoke the legacy CLI or an undeclared script to perform plugin functionality. If tools are unavailable, state the limitation without claiming execution.
