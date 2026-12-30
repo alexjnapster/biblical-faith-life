@@ -1,7 +1,7 @@
 {
   "name": "biblical-faith-life",
-  "version": "2.1.0-claude.7-directory.6",
-  "description": "Bible study, exegesis, sermons, lessons and ministry writing from a Church of Christ perspective. 54 text-only skills with a preserved v9 library and prompt guidance. Ukrainian by default; English and Russian supported. Uses bundled references and text in the current request. Review AI output before use.",
+  "version": "2.1.0-claude.7-directory.7",
+  "description": "Bible study, exegesis, sermons, lessons and ministry writing from a Church of Christ perspective. 54 text-only skills with the preserved v9 master and selected supporting texts and prompt guidance. Ukrainian by default; English and Russian supported. Uses bundled references and text in the current request. Review AI output before use.",
   "author": {
     "name": "RESCUE UKRAINE",
     "email": "oleksandr@rescueukraine.com"
@@ -10,7 +10,7 @@
   "homepage": "https://www.rescueukraine.com/",
   "repository": "https://github.com/alexjnapster/biblical-faith-life",
   "license": "MIT",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://alexjnapster.github.io/biblical-faith-life/",
   "supportUrl": "https://alexjnapster.github.io/biblical-faith-life/support.html",
   "privacyPolicyUrl": "https://alexjnapster.github.io/biblical-faith-life/privacy.html",

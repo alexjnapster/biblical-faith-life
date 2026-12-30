@@ -1,6 +1,6 @@
 # Church of Christ (Церква Христова)
 
-![Open Bible icon](assets/icon.png)
+![Open Bible icon](.claude-plugin/icon.png)
 
 Bible study, sermons and teaching grounded in the preserved Church of Christ v9 doctrinal framework. This edition contains 54 skills covering exegesis, sermons, lessons, articles, research review, pastoral care and ministry writing. Ukrainian is the default; English and Russian are supported. Intended for adult teachers, ministers and authors. AI output needs review and does not guarantee theological, historical or factual accuracy.
 
@@ -31,7 +31,7 @@ Ask for source verification when wording or historical claims matter. For librar
 
 ## Reference layout
 
-All 54 skills are present. Each of the 12 governing documents is preserved byte-for-byte once in `skills/biblical-faith-life/references`, and skill entrypoints link to that shared library. REFERENCE_RELOCATION.json and SOURCE_MANIFEST.json record locations, byte counts and digests. No source is encrypted, hidden, downloaded dynamically or removed. Directory candidate: 2.1.0-claude.7-directory.6.
+Directory edition 2.1.0-claude.7-directory.7 retains all 54 skills, prompt guidance, the unchanged v9 master (including v8), the expanded constitution, origins framework and three topic amendments. Extended pastoral and methodology manuals, historical source copies, the full alcohol article and audit files remain in the full edition only. No external retrieval.
 
 ## Sensitive topics
 
